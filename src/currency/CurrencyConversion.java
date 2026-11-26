@@ -1,14 +1,14 @@
 package currency;
 
+import accounts.BankAccount;
+import com.google.inject.Inject;
 import notifiers.ConsoleNotifier;
 
 public class CurrencyConversion {
+    @Inject
     CurrencyList currencyList;
+    @Inject
     ConsoleNotifier consoleNotifier;
-    public CurrencyConversion(CurrencyList cl, ConsoleNotifier cn){
-        currencyList=cl;
-        consoleNotifier=cn;
-    }
 
     public double convert(String currencyFrom, String currencyTo, double amount){
         double currencyFromValue;
@@ -27,5 +27,12 @@ public class CurrencyConversion {
         double inUSD = amount/convertFrom;
         double finalMoney=inUSD*convertTo;
         return finalMoney;
+    }
+
+    public BankAccount convertAccount(String currencyTo, BankAccount account){
+        double newBalance=convert(account.getCurrency(),currencyTo, account.getBalance());
+        account.changeBalance(newBalance);
+        account.changeCurrency(currencyTo);
+        return account;
     }
 }

@@ -1,24 +1,23 @@
 package accounts.services;
 
 import accounts.*;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import people.AccountOwner;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Singleton
 public class AccountService implements IAccountService{
     List<BankAccount> accounts = new ArrayList<>();
+    @Inject
     CurrentAccountFactory currentAccountFactory;
+    @Inject
     StudentAccountFactory studentAccountFactory;
+    @Inject
     BusinessAccountFactory businessAccountFactory;
+    @Inject
     SavingAccountFactory savingAccountFactory;
-
-    public AccountService(CurrentAccountFactory caf, StudentAccountFactory saf, BusinessAccountFactory baf, SavingAccountFactory saaf){
-        currentAccountFactory=caf;
-        studentAccountFactory=saf;
-        businessAccountFactory=baf;
-        savingAccountFactory=saaf;
-    }
 
     public BankAccount createCurrentAccount(AccountOwner owner, String currency, double balance) {
         BankAccount bankAccount = currentAccountFactory.CreateCurrentAccount(owner, currency, balance);

@@ -1,14 +1,13 @@
 package accounts;
 
 import accounts.services.AccountNumberService;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import people.AccountOwner;
-
+@Singleton
 public class CurrentAccountFactory {
+    @Inject
     AccountNumberService accountNumberService;
-
-    public CurrentAccountFactory(AccountNumberService ans){
-        accountNumberService=ans;
-    }
 
     public CurrentAccount CreateCurrentAccount(AccountOwner owner, String currency, double balance){
         String number= accountNumberService.GenerateAccountNumber();

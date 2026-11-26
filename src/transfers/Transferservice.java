@@ -3,16 +3,15 @@ package transfers;
 import accounts.BankAccount;
 import accounts.BusinessAccount;
 import accounts.StudentAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import notifiers.ConsoleNotifier;
 import notifiers.Notifier;
-
+@Singleton
 public class Transferservice {
     public Notifier notifier = new ConsoleNotifier();
+    @Inject
     TransferLoggerService transferLoggerService;
-
-    public Transferservice(TransferLoggerService tls){
-        transferLoggerService=tls;
-    }
 
     public void transfer(BankAccount account1, BankAccount account2, double amount){
         notifier.notify("Sub amount is " + amount);

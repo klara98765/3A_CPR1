@@ -6,7 +6,6 @@ import accounts.services.IAccountService;
 import people.AccountOwner;
 
 public class LoggingAccountService implements IAccountService {
-
     private final AccountService delegate;
 
     public LoggingAccountService(AccountService delegate) {
