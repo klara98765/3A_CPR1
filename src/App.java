@@ -3,14 +3,12 @@ import accounts.serialization.BankAccountGsonSerializationService;
 import accounts.serialization.BankAccountSerialize;
 import accounts.serialization.BankAccountSerializeFactory;
 import accounts.services.AccountService;
+import accounts.services.BrowseAccounts;
 import com.google.inject.Inject;
 import currency.CurrencyConversion;
-import di.Container;
-import di.ContainerFactory;
 import notifiers.Notifier;
 import people.AccountOwner;
 import people.OwnerService;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,11 +31,11 @@ public class App {
     private BankAccountGsonSerializationService bankAccountXmlSerializationService;
     @Inject
     public BankAccountGsonSerializationService bankAccountXml2SerializationService;
+    @Inject
+    public BrowseAccounts browseAccounts;
 
 
     public void run(){
-        //ContainerFactory containerFactory=new ContainerFactory();
-        //Container container=containerFactory.createContainer();
         AccountOwner owner = ownerService.createAccountOwner("Rhiannon","Jones");
         accountService.createCurrentAccount(owner, "USD");
         accountService.createStudentAccount(owner, "USD", 500, "Delta");
@@ -65,9 +63,19 @@ public class App {
             BankAccountSerialize bac=bankAccountSerializeFactory.createBankAccountSerialize(account);
             serializeList.add(bac);
         }
-        notifier.notify(bankAccountJsonSerializationService.serializeall(serializeList));
-        notifier.notify(bankAccountXmlSerializationService.serializeall(serializeList));
-        notifier.notify(bankAccountGsonSerializationService.serializeall(serializeList));
-        notifier.notify(bankAccountXml2SerializationService.serializeall(serializeList));
+        //notifier.notify(bankAccountJsonSerializationService.serializeall(serializeList));
+        //notifier.notify(bankAccountXmlSerializationService.serializeall(serializeList));
+        //notifier.notify(bankAccountGsonSerializationService.serializeall(serializeList));
+        //notifier.notify(bankAccountXml2SerializationService.serializeall(serializeList));
+        boolean running = true;
+        while(running){
+            try {
+                Thread.sleep(60_000);
+                browseAccounts.getSavingsAccounts();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                running = false; // Exit loop if thread is interrupted
+            }
+        }
     }
 }

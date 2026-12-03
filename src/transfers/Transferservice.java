@@ -34,4 +34,9 @@ public class Transferservice {
             notifier.notify(account2.getAccountNumber() + " balance: " + account2.getBalance());
         }
     }
+    public void add(BankAccount account, double amount){
+        account.add(amount);
+        transferLoggerService.addToHistory(account,account,amount);
+        notifier.notify(account.getAccountNumber() + " balance: " + account.getBalance());
+    }
 }

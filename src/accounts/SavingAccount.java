@@ -10,8 +10,8 @@ public class SavingAccount extends BankAccount{
         super(number, currency, owner, balance);
     }
 
-    @Override
-    public void add(double amount) {
-        this.balance=(this.balance+amount) * 1.005;
-    }
+    //@Override
+    //public void add(double amount) {
+    //    this.balance=(this.balance+amount) * 1.005;
+    //}
 }
