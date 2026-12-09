@@ -4,11 +4,15 @@ import accounts.serialization.BankAccountSerialize;
 import accounts.serialization.BankAccountSerializeFactory;
 import accounts.services.AccountService;
 import accounts.services.BrowseAccounts;
+import com.coreoz.wisp.Scheduler;
+import com.coreoz.wisp.schedule.Schedules;
 import com.google.inject.Inject;
 import currency.CurrencyConversion;
 import notifiers.Notifier;
 import people.AccountOwner;
 import people.OwnerService;
+
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,15 +71,20 @@ public class App {
         //notifier.notify(bankAccountXmlSerializationService.serializeall(serializeList));
         //notifier.notify(bankAccountGsonSerializationService.serializeall(serializeList));
         //notifier.notify(bankAccountXml2SerializationService.serializeall(serializeList));
-        boolean running = true;
-        while(running){
-            try {
-                Thread.sleep(60_000);
-                browseAccounts.getSavingsAccounts();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                running = false; // Exit loop if thread is interrupted
-            }
-        }
+        //boolean running = true;
+        Scheduler scheduler = new Scheduler();
+        scheduler.schedule(
+                () -> browseAccounts.getSavingsAccounts(),
+                Schedules.fixedDelaySchedule(Duration.ofMinutes(1))
+        );
+        //while(running){
+        //    try {
+        //        Thread.sleep(60_000);
+        //        browseAccounts.getSavingsAccounts();
+        //    } catch (InterruptedException e) {
+        //        Thread.currentThread().interrupt();
+        //        running = false; // Exit loop if thread is interrupted
+        //    }
+        //}
     }
 }
