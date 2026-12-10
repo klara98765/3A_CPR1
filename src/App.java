@@ -37,6 +37,8 @@ public class App {
     public BankAccountGsonSerializationService bankAccountXml2SerializationService;
     @Inject
     public BrowseAccounts browseAccounts;
+    @Inject
+    public Scheduler scheduler;
 
 
     public void run(){
@@ -72,7 +74,6 @@ public class App {
         //notifier.notify(bankAccountGsonSerializationService.serializeall(serializeList));
         //notifier.notify(bankAccountXml2SerializationService.serializeall(serializeList));
         //boolean running = true;
-        Scheduler scheduler = new Scheduler();
         scheduler.schedule(
                 () -> browseAccounts.getSavingsAccounts(),
                 Schedules.fixedDelaySchedule(Duration.ofMinutes(1))
